@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mathematics Logic | Excellence OS</title>
+    <style>
+        :root {
+            --logic-cyan: #00f2ff;
+            --bg-dark: #05060a;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-muted: #64748b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Segoe UI', sans-serif;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .sidebar {
+            width: 300px;
+            background: rgba(255, 255, 255, 0.01);
+            border-right: 1px solid var(--border);
+            padding: 40px 20px;
+        }
+
+        .sidebar-header {
+            font-size: 0.7rem;
+            color: var(--logic-cyan);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+        }
+
+        .chapter-link {
+            padding: 14px 18px;
+            color: #94a3b8;
+            text-decoration: none;
+            border-radius: 12px;
+            display: block;
+            font-size: 0.85rem;
+            transition: 0.3s;
+        }
+
+        .chapter-link:hover {
+            background: var(--glass);
+            color: var(--logic-cyan);
+        }
+
+        .content-vault {
+            flex: 1;
+            overflow-y: auto;
+            padding: 60px 10%;
+        }
+
+        .back-nav a {
+            color: var(--logic-cyan);
+            text-decoration: none;
+            font-size: 0.75rem;
+            text-transform: uppercase;
+        }
+
+        .note-header h1 {
+            font-size: 3rem;
+            margin-top: 20px;
+            background: linear-gradient(to right, #fff, var(--logic-cyan));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-desc { color: var(--text-muted); margin-bottom: 40px; }
+
+        .logic-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 28px;
+            margin-bottom: 30px;
+        }
+
+        .logic-card h2 { color: var(--logic-cyan); margin-bottom: 20px; }
+
+        .formula-display {
+            background: rgba(0, 242, 255, 0.05);
+            border: 1px dashed var(--logic-cyan);
+            padding: 20px;
+            text-align: center;
+            font-family: monospace;
+            font-size: 1.2rem;
+            border-radius: 15px;
+            margin: 20px 0;
+        }
+    </style>
+</head>
+<body>
+    <aside class="sidebar">
+        <h2 class="sidebar-header">MATH_LOGIC</h2>
+        <a href="#geometry" class="chapter-link">01. Geometry Fundamentals</a>
+        <a href="#algebra" class="chapter-link">02. Basic Algebra</a>
+    </aside>
+
+    <main class="content-vault">
+        <nav class="back-nav"><a href="academics.html">← RETURN TO MAIN_HUB</a></nav>
+
+        <section id="geometry">
+            <header class="note-header">
+                <h1>Geometry Logic</h1>
+                <p class="header-desc">Understanding shapes, sizes, and the properties of space.</p>
+            </header>
+
+            <article class="logic-card">
+                <h2>The Power of Right Angles</h2>
+                <p>The Pythagorean theorem is the foundation of trigonometry and architecture.</p>
+                <div class="formula-display">a² + b² = c²</div>
+                <p>Use this to find the distance between any two points in a 2D grid.</p>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

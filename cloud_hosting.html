@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cloud Hosting HUD | Excellence OS</title>
+    <style>
+        :root {
+            --neon-gold: #facc15;
+            --panel-bg: rgba(10, 11, 15, 0.95);
+            --panel-border: rgba(250, 204, 21, 0.3);
+            --glow: 0 0 15px rgba(250, 204, 21, 0.2);
+        }
+
+        /* --- RESET & BODY --- */
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', sans-serif; }
+
+        body {
+            background: #020305;
+            color: #ffffff;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        /* --- HUD GRID --- */
+        .hud-container {
+            width: 100%;
+            max-width: 1200px;
+            display: grid;
+            grid-template-columns: 200px 1fr 320px;
+            gap: 20px;
+        }
+
+        /* --- NAV BUTTONS --- */
+        .nav-column { display: flex; flex-direction: column; gap: 12px; }
+
+        .hud-btn {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            padding: 18px;
+            color: var(--neon-gold);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.75rem;
+            font-weight: bold;
+            text-align: center;
+            transition: 0.3s;
+            clip-path: polygon(0 0, 90% 0, 100% 30%, 100% 100%, 0 100%);
+        }
+
+        .hud-btn:hover { background: var(--neon-gold); color: #000; }
+
+        /* --- PANELS --- */
+        .main-panel, .side-panel, .bottom-panel {
+            background: var(--panel-bg);
+            border: 1px solid var(--panel-border);
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            padding: 30px;
+            box-shadow: var(--glow);
+        }
+
+        .main-panel { grid-column: 2 / 3; }
+        .bottom-panel { grid-column: 2 / 4; }
+
+        /* --- UI CLASSES (Fixes Inline Style Errors) --- */
+        .gold-header { color: var(--neon-gold); font-size: 1.3rem; margin-bottom: 25px; letter-spacing: 2px; }
+        .display-box { border: 1px dashed var(--panel-border); padding: 40px; text-align: center; }
+        .big-metric { font-size: 3rem; font-weight: 900; display: block; }
+        .label-small { font-size: 0.7rem; color: var(--neon-gold); text-transform: uppercase; letter-spacing: 2px; }
+        .log-entry { font-size: 0.75rem; opacity: 0.7; margin-bottom: 10px; font-family: monospace; border-left: 2px solid var(--neon-gold); padding-left: 10px; }
+
+        /* --- BRACKET SAFETY CHECKED --- */
+        @media (max-width: 950px) {
+            .hud-container { 
+                grid-template-columns: 1fr; 
+            }
+            .main-panel, .bottom-panel { 
+                grid-column: 1; 
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="hud-container">
+        <nav class="nav-column">
+            <a href="index.html" class="hud-btn">Return Home</a>
+            <a href="security.html" class="hud-btn">Security</a>
+            <a href="analytics.html" class="hud-btn">Analytics</a>
+        </nav>
+
+        <main class="main-panel">
+            <h1 class="gold-header">INFRASTRUCTURE // STABLE</h1>
+            <div class="display-box">
+                <span class="big-metric">99.9%</span>
+                <p class="label-small">Global Uptime</p>
+            </div>
+        </main>
+
+        <aside class="side-panel">
+            <h2 class="label-small" style="margin-bottom: 15px;">THREAT_LOG</h2>
+            <div class="log-entry">> FIREWALL: ACTIVE</div>
+            <div class="log-entry">> ENCRYPTION: V4.0</div>
+        </aside>
+
+        <footer class="bottom-panel">
+            <p class="label-small">LATENCY: 12ms // STATUS: OPTIMAL // NODES: 4</p>
+        </footer>
+    </div>
+
+</body>
+</html>

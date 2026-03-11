@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Noteloop | Quality Meets Royalty</title>
+    <style>
+       :root {
+    --noteloop-cyan: #00f2ff;
+    --noteloop-purple: #bc13fe;
+    --bg-deep: #0a0e1a; 
+    --bg-accent: #111827;
+    --card-glass: rgba(255, 255, 255, 0.03);
+    --border-line: rgba(255, 255, 255, 0.08);
+}
+
+body {
+    background-color: var(--bg-deep);
+    color: #ffffff;
+    font-family: 'Inter', system-ui, sans-serif;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-x: hidden;
+}
+
+/* THE "INTERESTING" LAYER: Animated Mesh & Grid */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    /* Layer 1: The Grid */
+    background-image: 
+        linear-gradient(var(--border-line) 1px, transparent 1px),
+        linear-gradient(90deg, var(--border-line) 1px, transparent 1px);
+    background-size: 60px 60px;
+    /* Layer 2: The Soft Glows (Mesh Gradient) */
+    background-attachment: fixed;
+    z-index: -1;
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    top: 0; left: 0; width: 100%; height: 100%;
+    background: 
+        radial-gradient(circle at 20% 30%, rgba(0, 242, 255, 0.05) 0%, transparent 40%),
+        radial-gradient(circle at 80% 70%, rgba(188, 19, 254, 0.05) 0%, transparent 40%);
+    filter: blur(80px);
+    z-index: -2;
+    animation: drift 20s infinite alternate ease-in-out;
+}
+
+@keyframes drift {
+    0% { transform: scale(1) translate(0, 0); }
+    100% { transform: scale(1.1) translate(20px, 30px); }
+}
+
+/* Enhanced Hero Text Shadow for readability */
+.hero-title h1 {
+    text-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+}
+
+        /* 3. NAVIGATION - Fixed Prefix Order */
+        .noteloop-nav {
+            width: 100%;
+            padding: 30px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            -webkit-backdrop-filter: blur(10px);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border-line);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .infinity-logo {
+            width: 50px;
+            height: auto;
+            filter: drop-shadow(var(--neon-glow));
+        }
+
+        /* SVG Stop Classes (Removes inline style errors) */
+        .stop-cyan { stop-color: var(--noteloop-cyan); }
+        .stop-purple { stop-color: var(--noteloop-purple); }
+
+        .brand-text {
+            font-size: 1.8rem;
+            font-weight: 900;
+            color: #fff;
+            letter-spacing: -1px;
+        }
+        .brand-text span { color: var(--noteloop-cyan); }
+
+        /* 4. HERO SECTION */
+        .hero-section {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 20px;
+        }
+
+        .hero-title h1 {
+            font-size: clamp(3rem, 10vw, 6rem);
+            font-weight: 900;
+            line-height: 0.9;
+            margin-bottom: 25px;
+            letter-spacing: -3px;
+        }
+
+        .gradient-text {
+            background: linear-gradient(135deg, #fff 30%, var(--noteloop-cyan), var(--noteloop-purple));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            max-width: 600px;
+            color: #94a3b8;
+            font-size: 1.2rem;
+            margin-bottom: 50px;
+        }
+
+        /* 5. HUB GRID & CARDS */
+        .hub-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            width: 100%;
+            max-width: 1100px;
+        }
+
+        .hub-card {
+            background: var(--card-glass);
+            border: 1px solid var(--border-line);
+            padding: 40px 20px;
+            border-radius: 24px;
+            text-decoration: none;
+            color: #ffffff;
+            -webkit-backdrop-filter: blur(12px);
+            backdrop-filter: blur(12px);
+            transition: all 0.4s ease;
+        }
+
+        .hub-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--noteloop-cyan);
+            background: rgba(0, 242, 255, 0.05);
+            box-shadow: 0 0 30px rgba(0, 242, 255, 0.1);
+        }
+
+        /* 6. FOOTER */
+        .noteloop-footer {
+            padding: 40px;
+            text-align: center;
+            font-size: 0.8rem;
+            color: var(--text-dim);
+            border-top: 1px solid var(--border-line);
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="noteloop-nav">
+    <a href="index.html" class="logo-container">
+        <svg class="infinity-logo" viewBox="0 0 100 50">
+            <defs>
+                <linearGradient id="infGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                    <stop offset="0%" class="stop-cyan" />
+                    <stop offset="100%" class="stop-purple" />
+                </linearGradient>
+            </defs>
+            <path d="M30,15 C10,15 10,35 30,35 C40,35 50,25 60,15 C80,15 80,35 60,35 C50,35 40,25 30,15 Z" 
+                  fill="none" 
+                  stroke="url(#infGrad)" 
+                  stroke-width="7" 
+                  stroke-linecap="round"/>
+        </svg>
+        <span class="brand-text">noteloop_</span>
+    </a>
+</nav>
+
+    <main class="hero-section">
+        <div class="hero-title">
+            <h1>Quality Meets<br><span class="gradient-text">Royalty.</span></h1>
+        </div>
+        <p class="hero-desc">The digital nexus where academics, technology, and architecture converge.</p>
+        
+        <div class="hub-grid">
+            <a href="academics.html" class="hub-card">
+                <h3>Academics</h3>
+            </a>
+            <a href="tech.html" class="hub-card">
+                <h3>Tech Lab</h3>
+            </a>
+            <a href="web.html" class="hub-card">
+                <h3>Web Hub</h3>
+            </a>
+        </div>
+    </main>
+
+    <footer class="noteloop-footer">
+        © 2026 NOTELOOP DIGITAL SYSTEMS | SECURE_ACCESS
+    </footer>
+
+</body>
+</html>

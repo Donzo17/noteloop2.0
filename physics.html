@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Physics Mastery | Noteloop Vault</title>
+    <style>
+        :root {
+            --bg-dark: #020617;
+            --card-bg: #0f172a;
+            --accent-blue: #3b82f6;
+            --accent-red: #ef4444;
+            --accent-green: #10b981;
+            --accent-purple: #a855f7;
+            --accent-orange: #f59e0b;
+            --text-white: #f1f5f9;
+            --text-gray: #94a3b8;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: var(--text-white);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 260px;
+            background-color: #000;
+            border-right: 1px solid #1e293b;
+            padding: 40px 20px;
+            position: fixed;
+            height: 100vh;
+            overflow-y: auto;
+        }
+
+        .sidebar h2 {
+            font-size: 0.75rem;
+            color: var(--accent-blue);
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            border-bottom: 1px solid #1e293b;
+            padding-bottom: 10px;
+        }
+
+        .chapter-link {
+            display: block;
+            color: var(--text-gray);
+            text-decoration: none;
+            padding: 12px;
+            margin-bottom: 5px;
+            border-radius: 6px;
+            font-size: 0.9rem;
+            transition: 0.2s;
+        }
+
+        .chapter-link:hover {
+            background-color: #1e293b;
+            color: #fff;
+        }
+
+        /* MAIN CONTENT AREA */
+        .content-area {
+            margin-left: 260px;
+            flex: 1;
+            padding: 60px 10%;
+        }
+
+        section {
+            margin-bottom: 80px;
+            max-width: 850px;
+        }
+
+        /* NOTE CARDS - Fixes "no-inline-styles" */
+        .note-card {
+            background-color: var(--card-bg);
+            border: 1px solid #1e293b;
+            border-radius: 12px;
+            padding: 40px;
+        }
+
+        .border-kinematics { border-top: 5px solid var(--accent-blue); }
+        .border-dynamics { border-top: 5px solid var(--accent-red); }
+        .border-thermo { border-top: 5px solid var(--accent-green); }
+        .border-optics { border-top: 5px solid var(--accent-purple); }
+        .border-em { border-top: 5px solid var(--accent-orange); }
+
+        .meta-tag {
+            color: var(--accent-blue);
+            font-size: 0.7rem;
+            font-weight: bold;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        h2.card-title {
+            font-size: 2.2rem;
+            margin-bottom: 15px;
+        }
+
+        /* FORMULA STYLING */
+        .formula-box {
+            background-color: #000;
+            padding: 25px;
+            border-radius: 8px;
+            margin: 25px 0;
+            text-align: center;
+            position: relative;
+            border-left: 4px solid var(--accent-red);
+        }
+
+        .formula-text {
+            font-size: 1.8rem;
+            font-family: 'Georgia', serif;
+        }
+
+        .copy-btn {
+            position: absolute; top: 10px; right: 10px;
+            background: #334155; color: #fff; border: none;
+            padding: 4px 8px; font-size: 0.6rem; border-radius: 4px;
+            cursor: pointer;
+        }
+
+        .res-btn {
+            display: inline-block;
+            background: var(--accent-blue);
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: bold;
+            font-size: 0.8rem;
+            margin-right: 10px;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <h2>Physics Core</h2>
+        <a href="#kinematics" class="chapter-link">01. Kinematics</a>
+        <a href="#dynamics" class="chapter-link">02. Dynamics</a>
+        <a href="#thermo" class="chapter-link">03. Thermodynamics</a>
+        <a href="#optics" class="chapter-link">04. Wave Optics</a>
+        <a href="#em" class="chapter-link">05. Electromagnetism</a>
+    </nav>
+
+    <main class="content-area">
+        
+        <section id="kinematics">
+            <article class="note-card border-kinematics">
+                <span class="meta-tag">Section 01 // Linear Motion</span>
+                <h2 class="card-title">Kinematics</h2>
+                <p>The study of motion without regard to forces. Key variables: displacement, velocity, and acceleration.</p>
+                
+                
+
+                <div class="formula-box">
+                    <button class="copy-btn" onclick="copy('v² = u² + 2as')">COPY</button>
+                    <div class="formula-text">v² = u² + 2as</div>
+                </div>
+
+                <a href="https://phet.colorado.edu/en/simulations/moving-man" target="_blank" rel="noopener" class="res-btn">Simulation ↗</a>
+                <a href="https://www.youtube.com/watch?v=ZM8ECpBuQYE" target="_blank" rel="noopener" class="res-btn">Lecture 🎥</a>
+            </article>
+        </section>
+
+        <section id="dynamics">
+            <article class="note-card border-dynamics">
+                <span class="meta-tag">Section 02 // Classical Mechanics</span>
+                <h2 class="card-title">Dynamics</h2>
+                <p>Exploring the forces that cause change in motion. Newton's laws are the foundation here.</p>
+
+                
+
+[Image of a free body diagram for a mass on an inclined plane]
+
+
+                <div class="formula-box">
+                    <button class="copy-btn" onclick="copy('F = ma')">COPY</button>
+                    <div class="formula-text">ΣF = m · a</div>
+                </div>
+
+                <a href="https://phet.colorado.edu/en/simulations/forces-and-motion-basics" target="_blank" rel="noopener" class="res-btn">Simulation ↗</a>
+            </article>
+        </section>
+
+        <section id="thermo">
+            <article class="note-card border-thermo">
+                <span class="meta-tag">Section 03 // Energy & Heat</span>
+                <h2 class="card-title">Thermodynamics</h2>
+                <p>Heat transfer, work done, and the change in internal energy of a system.</p>
+
+                
+
+                <div class="formula-box">
+                    <button class="copy-btn" onclick="copy('ΔU = Q - W')">COPY</button>
+                    <div class="formula-text">ΔU = Q - W</div>
+                </div>
+
+                <a href="https://phet.colorado.edu/en/simulations/states-of-matter" target="_blank" rel="noopener" class="res-btn">Simulation ↗</a>
+            </article>
+        </section>
+
+        <section id="optics">
+            <article class="note-card border-optics">
+                <span class="meta-tag">Section 04 // Physical Optics</span>
+                <h2 class="card-title">Wave Optics</h2>
+                <p>Wave properties of light: Interference, Diffraction, and Polarization.</p>
+
+                
+
+[Image of Young's double slit interference pattern]
+
+
+                <div class="formula-box">
+                    <button class="copy-btn" onclick="copy('n1 sinθ1 = n2 sinθ2')">COPY</button>
+                    <div class="formula-text">n₁ sin θ₁ = n₂ sin θ₂</div>
+                </div>
+            </article>
+        </section>
+
+        <section id="em">
+            <article class="note-card border-em">
+                <span class="meta-tag">Section 05 // Fields & Currents</span>
+                <h2 class="card-title">Electromagnetism</h2>
+                <p>The study of electric charges, magnetic fields, and their interaction.</p>
+
+                
+
+[Image of magnetic field lines around a current-carrying wire]
+
+
+                <div class="formula-box">
+                    <button class="copy-btn" onclick="copy('V = IR')">COPY</button>
+                    <div class="formula-text">V = I · R</div>
+                </div>
+            </article>
+        </section>
+
+    </main>
+
+    <script>
+        function copy(text) {
+            navigator.clipboard.writeText(text);
+            alert("Formula Copied: " + text);
+        }
+    </script>
+</body>
+</html>

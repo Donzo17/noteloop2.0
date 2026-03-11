@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tech Lab | Excellence OS</title>
+  <style>
+    :root {
+        --neon-green: #39ff14;
+        --neon-blue: #00f2ff;
+        --deep-space: #020305;
+        --glass-bg: rgba(255, 255, 255, 0.03);
+        --glass-border: rgba(255, 255, 255, 0.08);
+        --glow: 0 0 15px rgba(57, 255, 20, 0.3);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; cursor: crosshair; }
+
+    body {
+        background: var(--deep-space);
+        background-image: 
+            radial-gradient(circle at 50% 50%, rgba(57, 255, 20, 0.02) 0%, transparent 50%),
+            linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%),
+            linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+        background-size: 100% 100%, 100% 2px, 3px 100%;
+        color: #ffffff;
+        font-family: 'Courier New', Courier, monospace;
+        line-height: 1.6;
+        min-height: 100vh;
+        overflow-x: hidden;
+    }
+
+    header { 
+        padding: 80px 10% 40px; 
+        text-align: left;
+        border-bottom: 1px solid var(--glass-border);
+        margin-bottom: 50px;
+    }
+
+    .back-link {
+        color: var(--neon-green);
+        text-decoration: none;
+        font-size: 0.7rem;
+        text-transform: uppercase;
+        letter-spacing: 4px;
+        display: inline-block;
+        margin-bottom: 15px;
+        opacity: 0.7;
+        transition: 0.3s;
+    }
+
+    h1 {
+        font-size: clamp(2rem, 5vw, 4rem);
+        font-weight: 900;
+        text-transform: uppercase;
+        letter-spacing: -2px;
+        background: linear-gradient(to bottom, #fff 40%, var(--neon-green));
+        
+        /* FIX #1: Added standard background-clip for compatibility */
+        -webkit-background-clip: text;
+        background-clip: text; 
+        
+        -webkit-text-fill-color: transparent;
+        filter: drop-shadow(0 0 10px rgba(57, 255, 20, 0.2));
+    }
+
+    .tech-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+        gap: 40px;
+        padding: 0 10% 100px;
+    }
+
+    .course-card {
+        background: var(--glass-bg);
+        
+        /* FIX #2: Added -webkit-backdrop-filter for Safari/iOS support */
+        -webkit-backdrop-filter: blur(10px);
+        backdrop-filter: blur(10px);
+        
+        border: 1px solid var(--glass-border);
+        padding: 40px;
+        position: relative;
+        transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        overflow: hidden;
+    }
+
+    .course-card::before {
+        content: "";
+        position: absolute;
+        top: 0; left: 0;
+        width: 10px; height: 10px;
+        border-top: 2px solid var(--neon-green);
+        border-left: 2px solid var(--neon-green);
+    }
+
+    .course-card:hover {
+        transform: translateY(-10px);
+        border-color: var(--neon-green);
+        background: rgba(57, 255, 20, 0.02);
+        box-shadow: var(--glow);
+    }
+
+    .tag {
+        font-size: 0.65rem;
+        color: var(--neon-green);
+        letter-spacing: 2px;
+        margin-bottom: 20px;
+        display: block;
+        font-weight: bold;
+    }
+
+    h3 { color: #fff; margin-bottom: 15px; font-size: 1.6rem; }
+    .description { font-size: 0.85rem; color: rgba(255, 255, 255, 0.5); margin-bottom: 30px; }
+
+    .module-nav { display: flex; flex-direction: column; gap: 12px; }
+
+    .sub-button {
+        text-decoration: none;
+        color: #fff;
+        font-size: 0.8rem;
+        padding: 14px 20px;
+        background: rgba(255, 255, 255, 0.03);
+        border: 1px solid var(--glass-border);
+        transition: 0.3s;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .sub-button:hover {
+        background: var(--neon-green);
+        color: #000;
+        border-color: var(--neon-green);
+        font-weight: bold;
+    }
+
+    footer {
+        text-align: center;
+        padding: 60px;
+        font-size: 0.65rem;
+        letter-spacing: 5px;
+        color: rgba(255, 255, 255, 0.2);
+        border-top: 1px solid var(--glass-border);
+    }
+</style>
+</head>
+<body>
+
+    <div class="scanline"></div>
+
+    <header>
+        <a href="index.html" class="back-link">// RETURN_HOME</a>
+        <h1>Tech Lab v2.5</h1>
+    </header>
+
+    <main class="tech-grid">
+        <div class="course-card">
+            <span class="tag">01_LOGIC_CORE</span>
+            <h3>Python / C++ Mastery</h3>
+            <p class="description">Architecting scalable algorithms and systems.</p>
+            
+            <nav class="module-nav">
+                <a href="data_structures.html" class="sub-button">DATA_STRUCTURES <span>[EXE]</span></a>
+                <a href="oop_concepts.html" class="sub-button">OOP_CONCEPTS <span>[EXE]</span></a>
+                <a href="backend_logic.html" class="sub-button">BACKEND_LOGIC <span>[EXE]</span></a>
+            </nav>
+        </div>
+
+        <div class="course-card">
+            <span class="tag">02_FINANCIAL_ENG</span>
+            <h3>Tally Prime & GST</h3>
+            <p class="description">Digital accounting and professional tax compliance.</p>
+            
+            <nav class="module-nav">
+                <a href="vouchers.html" class="sub-button">VOUCHER_ENTRY <span>[ACC]</span></a>
+                <a href="gst_filing.html" class="sub-button">GST_FILING <span>[TAX]</span></a>
+                <a href="inventory.html" class="sub-button">INVENTORY_MGMT <span>[INV]</span></a>
+            </nav>
+        </div>
+
+        <div class="course-card">
+            <span class="tag">03_VISUAL_ARCH</span>
+            <h3>Graphic Design</h3>
+            <p class="description">High-fidelity visual communication and UX/UI.</p>
+            
+            <nav class="module-nav">
+                <a href="photoshop.html" class="sub-button">PHOTOSHOP <span>[GFX]</span></a>
+                <a href="coreldraw.html" class="sub-button">CORELDRAW <span>[VEC]</span></a>
+                <a href="ui_ux.html" class="sub-button">UI_UX_LAYOUT <span>[INT]</span></a>
+            </nav>
+        </div>
+    </main>
+
+    <footer>
+       © 2026 NOTELOOP DIGITAL SYSTEMS | SECURE_ACCESS
+    </footer>
+
+</body>
+</html>

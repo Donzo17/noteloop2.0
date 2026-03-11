@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OOP Concepts | Excellence OS</title>
+    <style>
+        :root {
+            --neon-green: #39ff14;
+            --deep-space: #05060a;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+            --code-bg: #0d1117;
+            --accent-purple: #bc13fe;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--deep-space);
+            color: #ffffff;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 280px;
+            border-right: 1px solid var(--border);
+            padding: 40px 20px;
+            background: #000;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .back-btn {
+            color: var(--neon-green);
+            text-decoration: none;
+            font-size: 0.8rem;
+            display: block;
+            margin-bottom: 40px;
+            border: 1px solid var(--neon-green);
+            padding: 10px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover { background: rgba(57, 255, 20, 0.1); }
+
+        .nav-link {
+            display: block;
+            color: #888;
+            text-decoration: none;
+            padding: 12px 0;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover { color: var(--neon-green); }
+
+        /* MAIN CONTENT */
+        .main-content {
+            margin-left: 280px;
+            padding: 60px 5%;
+            width: calc(100% - 280px);
+        }
+
+        h1 { font-size: 2.5rem; color: var(--neon-green); margin-bottom: 10px; }
+        .status-bar { color: var(--accent-purple); font-size: 0.8rem; margin-bottom: 40px; }
+
+        .concept-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 35px;
+            margin-bottom: 50px;
+            border-radius: 4px;
+            position: relative;
+        }
+
+        .concept-card::before {
+            content: "OBJ_ORIENTED_MOD";
+            position: absolute;
+            top: 10px;
+            right: 15px;
+            font-size: 0.6rem;
+            color: rgba(255,255,255,0.2);
+        }
+
+        h2 { color: var(--neon-green); margin-bottom: 20px; text-transform: uppercase; }
+        p { margin-bottom: 20px; color: #ccc; line-height: 1.8; }
+
+        .visual-aid {
+            margin: 25px 0;
+            padding: 20px;
+            background: #000;
+            border: 1px solid var(--border);
+            text-align: center;
+        }
+
+        pre {
+            background: var(--code-bg);
+            padding: 20px;
+            border-left: 3px solid var(--neon-green);
+            color: #d1d5db;
+            font-size: 0.85rem;
+            overflow-x: auto;
+        }
+
+        .keyword { color: #ff7b72; }
+        .class-name { color: #d2a8ff; }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <a href="tech.html" class="back-btn">< RETURN_TO_LAB</a>
+        <a href="#encapsulation" class="nav-link">> 01. Encapsulation</a>
+        <a href="#inheritance" class="nav-link">> 02. Inheritance</a>
+        <a href="#polymorphism" class="nav-link">> 03. Polymorphism</a>
+        <a href="#abstraction" class="nav-link">> 04. Abstraction</a>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <h1>Object Oriented Programming</h1>
+            <div class="status-bar">● PARADIGM_CORE: ACTIVE</div>
+        </header>
+
+        <section id="encapsulation" class="concept-card">
+            <h2>01. Encapsulation</h2>
+            <p>The bundling of data (attributes) and methods that operate on that data into a single unit or "Class". It restricts direct access to some components, protecting the object's internal state.</p>
+            
+            
+            
+            <pre>
+<span class="keyword">class</span> <span class="class-name">Account</span>:
+    <span class="keyword">def</span> __init__(self):
+        self.__balance = 0 <span class="comment"># Private Attribute</span>
+
+    <span class="keyword">def</span> deposit(self, amount):
+        self.__balance += amount
+            </pre>
+        </section>
+
+        <section id="inheritance" class="concept-card">
+            <h2>02. Inheritance</h2>
+            <p>A mechanism where a new class (subclass) derives properties and characteristics from an existing class (base class), promoting code reusability.</p>
+
+            
+
+            <pre>
+<span class="keyword">class</span> <span class="class-name">Animal</span>:
+    <span class="keyword">def</span> speak(self): <span class="keyword">pass</span>
+
+<span class="keyword">class</span> <span class="class-name">Dog</span>(Animal): <span class="comment"># Inherits from Animal</span>
+    <span class="keyword">def</span> speak(self):
+        <span class="keyword">return</span> "Woof!"
+            </pre>
+        </section>
+
+        <section id="polymorphism" class="concept-card">
+            <h2>03. Polymorphism</h2>
+            <p>The ability of different classes to be treated as instances of the same general class through the same interface. Usually achieved via method overriding.</p>
+
+            
+
+            <pre>
+<span class="comment">// C++ Example of Method Overriding</span>
+<span class="keyword">void</span> <span class="class-name">makeSound</span>(Animal* a) {
+    a->speak(); <span class="comment">// Behavior changes based on object type</span>
+}
+            </pre>
+        </section>
+
+        <section id="abstraction" class="concept-card">
+            <h2>04. Abstraction</h2>
+            <p>Hiding complex implementation details and showing only the essential features of the object. Users interact with the "what" rather than the "how".</p>
+
+            
+
+            <pre>
+<span class="keyword">from</span> abc <span class="keyword">import</span> ABC, abstractmethod
+
+<span class="keyword">class</span> <span class="class-name">Shape</span>(ABC):
+    <span class="keyword">@abstractmethod</span>
+    <span class="keyword">def</span> area(self): <span class="keyword">pass</span>
+            </pre>
+        </section>
+    </main>
+
+    <script>
+        // Smooth scrolling for navigation
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelector(link.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

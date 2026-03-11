@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Applied Economics | Noteloop Vault</title>
+    <style>
+        :root {
+            --noteloop-cyan: #00f2ff;
+            --noteloop-purple: #bc13fe;
+            --econ-blue: #3498db;
+            --bg-dark: #05060a;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-muted: #64748b;
+            --text-dim: #475569;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 320px;
+            background: rgba(255, 255, 255, 0.01);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 40px 20px;
+        }
+
+        .sidebar-header {
+            font-size: 0.7rem;
+            color: var(--econ-blue);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            padding-left: 15px;
+            opacity: 0.8;
+        }
+
+        .chapter-link {
+            padding: 14px 18px;
+            color: #94a3b8;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: 0.3s;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            display: block;
+        }
+
+        .chapter-link:hover {
+            background: var(--glass);
+            color: var(--econ-blue);
+            transform: translateX(5px);
+        }
+
+        /* MAIN CONTENT */
+        .content-vault {
+            flex: 1;
+            overflow-y: auto;
+            padding: 60px 10%;
+            scroll-behavior: smooth;
+        }
+
+        .back-nav a {
+            color: var(--econ-blue);
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .note-header { margin: 50px 0; }
+        .note-header h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, var(--econ-blue));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-subtext { color: var(--text-muted); font-size: 1.1rem; }
+
+        .note-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 45px;
+            border-radius: 28px;
+            line-height: 1.8;
+            margin-bottom: 60px;
+        }
+
+        .note-card h2 { 
+            color: var(--econ-blue); 
+            margin-bottom: 25px; 
+            font-size: 1.8rem; 
+            border-left: 4px solid var(--noteloop-purple); 
+            padding-left: 20px; 
+        }
+
+        /* MARKET BOX STYLE */
+        .market-data-box {
+            background: rgba(52, 152, 219, 0.05);
+            border: 1px solid var(--econ-blue);
+            padding: 30px;
+            font-family: 'Consolas', monospace;
+            color: #ffffff;
+            border-radius: 16px;
+            font-size: 1.1rem;
+            margin: 30px 0;
+            position: relative;
+        }
+
+        .copy-btn {
+            position: absolute; top: 12px; right: 12px;
+            background: rgba(255,255,255,0.05); border: 1px solid var(--border);
+            color: #94a3b8; padding: 4px 10px; border-radius: 6px; font-size: 0.6rem;
+            cursor: pointer; transition: 0.3s;
+        }
+        .copy-btn:hover { background: var(--econ-blue); color: #000; }
+
+        .res-link {
+            display: inline-flex;
+            background: rgba(188, 19, 254, 0.1);
+            color: var(--noteloop-purple);
+            padding: 10px 18px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 600;
+            margin-right: 12px;
+            transition: 0.3s;
+        }
+        .res-link:hover { transform: translateY(-2px); filter: brightness(1.2); }
+
+        .resource-label { font-size: 0.7rem; color: var(--text-dim); display: block; margin-bottom: 12px; }
+
+        strong { color: var(--econ-blue); }
+        ul { margin-left: 25px; margin-top: 15px; color: #cbd5e1; }
+        li { margin-bottom: 10px; }
+
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2 class="sidebar-header">ECON_DYNAMICS</h2>
+        <a href="#micro" class="chapter-link">01. Microeconomics</a>
+        <a href="#macro" class="chapter-link">02. Macroeconomics</a>
+        <a href="#markets" class="chapter-link">03. Global Markets</a>
+    </aside>
+
+    <main class="content-vault">
+        <nav class="back-nav"><a href="academics.html">← RETURN TO MAIN_HUB</a></nav>
+
+        <section id="micro">
+            <header class="note-header">
+                <h1>Microeconomics</h1>
+                <p class="header-subtext">The science of individual and firm decision-making.</p>
+            </header>
+
+            
+
+[Image of a supply and demand curve diagram showing equilibrium point]
+
+
+            <article class="note-card">
+                <h2>1.1 Supply and Demand</h2>
+                <p>The core of market economics. Equilibrium occurs where the quantity supplied equals the quantity demanded.</p>
+                
+                <div class="market-data-box">
+                    <button class="copy-btn" onclick="copyText('Qd = Qs')">COPY</button>
+                    Equilibrium Condition: Qd = Qs
+                </div>
+
+                <ul>
+                    <li><strong>Law of Demand:</strong> Inverse relationship between price and quantity.</li>
+                    <li><strong>Law of Supply:</strong> Direct relationship between price and quantity.</li>
+                    <li><strong>Elasticity:</strong> Responsiveness of consumers to price changes.</li>
+                </ul>
+
+                <div class="external-links">
+                    <span class="resource-label">RESOURCES:</span>
+                    <a href="https://www.khanacademy.org/economics-finance-domain/microeconomics" target="_blank" rel="noopener" class="res-link">Micro Lectures ↗</a>
+                </div>
+            </article>
+        </section>
+
+        <section id="macro">
+            <header class="note-header">
+                <h1>Macroeconomics</h1>
+                <p class="header-subtext">National income, GDP, and systemic growth.</p>
+            </header>
+
+            
+
+            <article class="note-card">
+                <h2>2.1 Measuring the Economy</h2>
+                <p>Macroeconomics looks at the "big picture" including inflation, unemployment, and national output.</p>
+                
+                <div class="market-data-box">
+                    <button class="copy-btn" onclick="copyText('GDP = C + I + G + (X - M)')">COPY</button>
+                    GDP = C + I + G + (X - M)
+                </div>
+
+                <p>Where <strong>C</strong> is Consumption, <strong>I</strong> is Investment, <strong>G</strong> is Government Spending, and <strong>(X-M)</strong> is Net Exports.</p>
+            </article>
+        </section>
+    </main>
+
+    <script>
+        function copyText(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert("Economic formula captured: " + text);
+            });
+        }
+    </script>
+</body>
+</html>

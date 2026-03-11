@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Virtual Lab | Excellence OS</title>
+    <style>
+        :root {
+            --lab-red: #ff4757;
+            --bg-dark: #05060a;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Segoe UI', sans-serif;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        header {
+            padding: 20px 5%;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(0,0,0,0.8);
+        }
+
+        .status-light {
+            width: 10px; height: 10px;
+            background: #2ecc71;
+            border-radius: 50%;
+            display: inline-block;
+            margin-right: 10px;
+            box-shadow: 0 0 10px #2ecc71;
+        }
+
+        .back-btn {
+            color: var(--lab-red);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+        }
+
+        .lab-main {
+            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 300px;
+            gap: 20px;
+            padding: 20px;
+        }
+
+        .viewport {
+            background: #000;
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            overflow: hidden;
+        }
+
+        iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .controls {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 15px;
+            padding: 20px;
+        }
+
+        .controls h3 { margin-bottom: 20px; color: var(--lab-red); font-size: 0.9rem; }
+
+        .sim-btn {
+            width: 100%;
+            padding: 12px;
+            background: rgba(255,255,255,0.05);
+            border: 1px solid var(--border);
+            color: white;
+            border-radius: 8px;
+            margin-bottom: 10px;
+            cursor: pointer;
+            text-align: left;
+            transition: 0.3s;
+        }
+
+        .sim-btn:hover { background: var(--lab-red); border-color: var(--lab-red); }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div><span class="status-light"></span> SYSTEM_ONLINE // VIRTUAL_LAB</div>
+        <a href="junior-science.html" class="back-btn">← TERMINATE SESSION</a>
+    </header>
+
+   <div class="viewport">
+    <iframe 
+        id="lab-frame" 
+        title="Mathematical Simulation Viewport"
+        src="https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_all.html">
+        <aside class="controls">
+            <h3>SELECT MODULE</h3>
+            <button class="sim-btn" onclick="changeSim('forces')">Forces & Motion</button>
+            <button class="sim-btn" onclick="changeSim('atoms')">Build an Atom</button>
+            <button class="sim-btn" onclick="changeSim('energy')">Energy Forms</button>
+        </aside>
+    </div>
+
+    <script>
+        function changeSim(type) {
+            const frame = document.getElementById('lab-frame');
+            const urls = {
+                'forces': 'https://phet.colorado.edu/sims/html/forces-and-motion-basics/latest/forces-and-motion-basics_all.html',
+                'atoms': 'https://phet.colorado.edu/sims/html/build-an-atom/latest/build-an-atom_all.html',
+                'energy': 'https://phet.colorado.edu/sims/html/energy-forms-and-changes/latest/energy-forms-and-changes_all.html'
+            };
+            frame.src = urls[type];
+        }
+    </script>
+</body>
+</html>

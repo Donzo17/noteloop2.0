@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Web Hub | Excellence OS</title>
+    <style>
+        /* 1. THEME DEFINITION */
+        :root {
+            --neon-gold: #facc15;
+            --cyber-blue: #00f2ff;
+            --deep-space: #05060a;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+        }
+
+        /* 2. CORE RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background-color: var(--deep-space);
+            color: #ffffff;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            overflow-x: hidden;
+            line-height: 1.6;
+        }
+
+        /* 3. NAVIGATION */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 10%;
+            border-bottom: 1px solid var(--border);
+            -webkit-backdrop-filter: blur(15px);
+            backdrop-filter: blur(15px);
+        }
+
+        .back-home {
+            color: var(--neon-gold);
+            text-decoration: none;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            font-weight: bold;
+            text-transform: uppercase;
+        }
+
+        /* 4. HERO SECTION */
+        .web-header {
+            text-align: center;
+            padding: 80px 20px 40px;
+        }
+
+        .web-header h1 {
+            font-size: clamp(2.5rem, 6vw, 4rem);
+            background: linear-gradient(to right, #fff, var(--neon-gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 15px;
+        }
+
+        .status-tag {
+            font-size: 0.7rem;
+            color: var(--neon-gold);
+            border: 1px solid var(--neon-gold);
+            padding: 4px 12px;
+            border-radius: 4px;
+            letter-spacing: 2px;
+        }
+
+        /* 5. SERVICES GRID AS BUTTONS */
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            padding: 40px 10% 100px;
+        }
+
+        .service-btn {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            text-decoration: none; /* Removes underline from text */
+            color: inherit; /* Keeps text white */
+            display: block;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .service-btn:hover {
+            transform: translateY(-10px);
+            border-color: var(--neon-gold);
+            background: rgba(250, 204, 21, 0.05);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5), 0 0 20px rgba(250, 204, 21, 0.1);
+        }
+
+        /* Hover Action Hint */
+        .service-btn::after {
+            content: "INITIALIZE MODULE →";
+            position: absolute;
+            bottom: -20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 0.6rem;
+            color: var(--neon-gold);
+            letter-spacing: 2px;
+            transition: 0.3s;
+            opacity: 0;
+        }
+
+        .service-btn:hover::after {
+            bottom: 20px;
+            opacity: 1;
+        }
+
+        .icon-box {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            display: block;
+            transition: transform 0.3s ease;
+        }
+
+        .service-btn:hover .icon-box {
+            transform: scale(1.2);
+        }
+
+        .service-btn h3 {
+            margin-bottom: 15px;
+            color: var(--neon-gold);
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        .service-btn p {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.6);
+            margin-bottom: 20px; /* Space for the hint */
+        }
+
+        /* 6. FOOTER */
+        .web-footer {
+            text-align: center;
+            padding: 40px;
+            font-size: 0.7rem;
+            opacity: 0.4;
+            letter-spacing: 3px;
+            border-top: 1px solid var(--border);
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="index.html" class="back-home">← Return Home</a>
+        <div class="status-tag">WEB SERVICES // ACTIVE</div>
+    </nav>
+
+    <header class="web-header">
+        <h1>Global Web Hub</h1>
+        <p>Advanced Digital Architecture and Deployment</p>
+    </header>
+
+    <main class="services-container">
+        <a href="web_engineering.html" class="service-btn">
+            <span class="icon-box">🌐</span>
+            <h3>Web Engineering</h3>
+            <p>Responsive, high-performance web applications built with modern architectural protocols.</p>
+        </a>
+
+        <a href="seo_deployment.html" class="service-btn">
+            <span class="icon-box">🚀</span>
+            <h3>SEO Deployment</h3>
+            <p>Advanced search engine optimization to boost global visibility and organic lead generation.</p>
+        </a>
+
+        <a href="cloud_hosting.html" class="service-btn">
+            <span class="icon-box">☁️</span>
+            <h3>Cloud Hosting</h3>
+            <p>Ultra-secure, high-frequency hosting solutions with 99.9% uptime for royal digital presence.</p>
+        </a>
+    </main>
+
+    <footer class="web-footer">
+        © 2026 EXCELLENCE GROUP // WEB HUB DIVISION
+    </footer>
+
+</body>
+</html>

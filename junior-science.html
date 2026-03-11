@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Science Mastery | Excellence OS</title>
+    <style>
+        :root {
+            --neon-blue: #00f2ff;
+            --cyber-purple: #bc13fe;
+            --discovery-red: #ff4757;
+            --discovery-orange: #ffa502;
+            --bg-dark: #05060a;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --text-muted: #64748b;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--bg-dark);
+            color: #ffffff;
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            display: flex;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* SIDEBAR NAVIGATION */
+        .sidebar {
+            width: 300px;
+            background: rgba(255, 255, 255, 0.01);
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            padding: 40px 20px;
+        }
+
+        .sidebar-header {
+            font-size: 0.7rem;
+            color: var(--discovery-red);
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            margin-bottom: 25px;
+            padding-left: 15px;
+        }
+
+        .chapter-link {
+            padding: 14px 18px;
+            color: #94a3b8;
+            text-decoration: none;
+            border-radius: 12px;
+            transition: 0.3s;
+            margin-bottom: 8px;
+            font-size: 0.85rem;
+            display: block;
+        }
+
+        .chapter-link:hover {
+            background: var(--glass);
+            color: var(--discovery-orange);
+            transform: translateX(5px);
+        }
+
+        /* MAIN CONTENT AREA */
+        .content-vault {
+            flex: 1;
+            overflow-y: auto;
+            padding: 60px 10%;
+            scroll-behavior: smooth;
+        }
+
+        .back-nav a {
+            color: var(--discovery-red);
+            text-decoration: none;
+            font-size: 0.75rem;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+        }
+
+        .note-header { margin: 50px 0; }
+        
+        .note-header h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            font-weight: 800;
+            background: linear-gradient(to right, #fff, var(--discovery-red));
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .header-desc {
+            color: var(--text-muted);
+            font-size: 1.1rem;
+        }
+
+        .science-img {
+            width: 100%;
+            max-width: 600px;
+            border-radius: 20px;
+            margin-bottom: 30px;
+            border: 1px solid var(--border);
+            filter: grayscale(20%) brightness(90%);
+            transition: 0.5s;
+        }
+
+        .science-img:hover {
+            filter: grayscale(0%) brightness(100%);
+            border-color: var(--discovery-red);
+        }
+
+        .note-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 40px;
+            border-radius: 28px;
+            line-height: 1.8;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .note-card h2 { 
+            color: var(--discovery-orange); 
+            margin-bottom: 20px; 
+            font-size: 1.6rem; 
+        }
+
+        .info-tag {
+            display: inline-block;
+            padding: 4px 12px;
+            background: rgba(255, 71, 87, 0.1);
+            border: 1px solid var(--discovery-red);
+            color: var(--discovery-red);
+            border-radius: 6px;
+            font-size: 0.7rem;
+            margin-bottom: 15px;
+            font-weight: bold;
+        }
+
+        .concept-box {
+            background: rgba(255, 255, 255, 0.02);
+            border-left: 4px solid var(--discovery-red);
+            padding: 20px;
+            margin: 20px 0;
+            font-style: italic;
+            color: #cbd5e1;
+        }
+
+        .list-standard {
+            margin-left: 20px;
+            color: #cbd5e1;
+        }
+
+        .action-btn {
+            display: inline-flex;
+            align-items: center;
+            padding: 12px 24px;
+            background: var(--discovery-red);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            transition: 0.3s;
+            margin-top: 20px;
+        }
+
+        .action-btn:hover {
+            filter: brightness(1.2);
+            transform: translateY(-2px);
+            box-shadow: 0 10px 20px rgba(255, 71, 87, 0.3);
+        }
+
+        .external-links {
+            margin-top: 20px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .resource-label {
+            font-size: 0.7rem;
+            color: var(--text-muted);
+            display: block;
+            margin-bottom: 10px;
+            letter-spacing: 1px;
+        }
+
+        .res-link {
+            color: var(--discovery-orange);
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        strong { color: var(--discovery-orange); }
+        
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+    <aside class="sidebar">
+        <h2 class="sidebar-header">SCIENCE_CORE</h2>
+        <a href="#biology" class="chapter-link">01. Life Processes</a>
+        <a href="#physics-basics" class="chapter-link">02. Force & Motion</a>
+        <a href="#chemistry-basics" class="chapter-link">03. Matter & Elements</a>
+    </aside>
+
+    <main class="content-vault">
+        <nav class="back-nav"><a href="academics.html">← RETURN TO MAIN_HUB</a></nav>
+
+        <section id="biology">
+            <header class="note-header">
+                <h1>Life Processes</h1>
+                <p class="header-desc">The biological functions that keep organisms alive.</p>
+            </header>
+
+            
+            <img src="https://images.unsplash.com/photo-1501004318641-739e82894442?auto=format&fit=crop&q=80&w=1000" alt="Photosynthesis" class="science-img">
+
+            <article class="note-card">
+                <span class="info-tag">BIOLOGY FOUNDATION</span>
+                <h2>Photosynthesis & Respiration</h2>
+                <p>Plants are the ultimate energy converters. They transform solar energy into chemical energy through a specialized process in the chloroplasts.</p>
+                
+                <div class="concept-box">
+                    <strong>The Formula:</strong> 6CO₂ + 6H₂O + light → C₆H₁₂O₆ + 6O₂
+                </div>
+            </article>
+        </section>
+
+        <section id="physics-basics">
+            <header class="note-header">
+                <h1>Force & Motion</h1>
+                <p class="header-desc">Understanding the laws that govern the physical world.</p>
+            </header>
+
+            
+            <img src="https://images.unsplash.com/photo-1635070041078-e363dbe005cb?auto=format&fit=crop&q=80&w=1000" alt="Physics Motion" class="science-img">
+
+            <article class="note-card">
+                <span class="info-tag">PHYSICS CORE</span>
+                <h2>Newton's Laws of Motion</h2>
+                <p>Everything in the universe follows three simple rules discovered centuries ago:</p>
+                <ol class="list-standard">
+                    <li><strong>Inertia:</strong> Objects stay at rest unless acted upon.</li>
+                    <li><strong>F = ma:</strong> Force equals mass times acceleration.</li>
+                    <li><strong>Action/Reaction:</strong> Every action has an equal and opposite reaction.</li>
+                </ol>
+
+                <a href="lab-hub.html" class="action-btn">Launch Virtual Lab →</a>
+            </article>
+        </section>
+
+        <section id="chemistry-basics">
+            <header class="note-header">
+                <h1>Matter & Elements</h1>
+                <p class="header-desc">The building blocks of the universe.</p>
+            </header>
+
+            
+            <img src="https://images.unsplash.com/photo-1532187875460-12d0c231ee76?auto=format&fit=crop&q=80&w=1000" alt="Chemistry Elements" class="science-img">
+
+            <article class="note-card">
+                <span class="info-tag">CHEMISTRY FOUNDATION</span>
+                <h2>The Periodic Table</h2>
+                <p>Elements are arranged by their <strong>Atomic Number</strong> (number of protons). This organization reveals "periods" of repeating chemical properties.</p>
+
+                <div class="concept-box">
+                    <strong>Pro Tip:</strong> Group 18 (far right) contains the Noble Gases—they are stable and rarely react with other elements!
+                </div>
+
+                <div class="external-links">
+                    <span class="resource-label">INTERACTIVE TOOLS:</span>
+                    <a href="https://ptable.com/" target="_blank" rel="noopener" class="res-link">Open Dynamic Periodic Table ↗</a>
+                </div>
+            </article>
+        </section>
+    </main>
+
+</body>
+</html>

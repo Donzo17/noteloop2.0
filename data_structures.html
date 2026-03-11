@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Data Structures | Excellence OS</title>
+    <style>
+        :root {
+            --neon-green: #39ff14;
+            --deep-space: #05060a;
+            --glass: rgba(255, 255, 255, 0.03);
+            --border: rgba(255, 255, 255, 0.1);
+            --code-bg: #0d1117;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--deep-space);
+            color: #ffffff;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR NAVIGATION */
+        .sidebar {
+            width: 280px;
+            border-right: 1px solid var(--border);
+            padding: 40px 20px;
+            background: rgba(0, 0, 0, 0.3);
+            position: fixed;
+            height: 100vh;
+        }
+
+        .back-btn {
+            color: var(--neon-green);
+            text-decoration: none;
+            font-size: 0.8rem;
+            display: block;
+            margin-bottom: 40px;
+            border: 1px solid var(--neon-green);
+            padding: 10px;
+            text-align: center;
+        }
+
+        .sidebar h2 {
+            font-size: 0.9rem;
+            color: rgba(255, 255, 255, 0.5);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+        }
+
+        .nav-link {
+            display: block;
+            color: #fff;
+            text-decoration: none;
+            padding: 10px 0;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover { color: var(--neon-green); transform: translateX(5px); }
+
+        /* MAIN CONTENT area */
+        .main-content {
+            margin-left: 280px;
+            padding: 60px 10%;
+            width: 100%;
+        }
+
+        .header-section { margin-bottom: 60px; }
+        
+        h1 {
+            font-size: 2.5rem;
+            color: var(--neon-green);
+            margin-bottom: 10px;
+        }
+
+        .section-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 30px;
+            margin-bottom: 40px;
+            border-radius: 4px;
+        }
+
+        h2.card-title {
+            color: var(--neon-green);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .diagram-box {
+            background: #111;
+            padding: 20px;
+            text-align: center;
+            margin: 20px 0;
+            border: 1px dashed var(--border);
+        }
+
+        /* CODE BLOCK STYLING */
+        .code-header {
+            background: #21262d;
+            padding: 5px 15px;
+            font-size: 0.7rem;
+            color: #8b949e;
+            display: flex;
+            justify-content: space-between;
+            border-radius: 4px 4px 0 0;
+        }
+
+        pre {
+            background: var(--code-bg);
+            padding: 20px;
+            border-radius: 0 0 4px 4px;
+            overflow-x: auto;
+            color: #d1d5db;
+            font-size: 0.85rem;
+            border: 1px solid var(--border);
+        }
+
+        .keyword { color: #ff7b72; }
+        .function { color: #d2a8ff; }
+        .comment { color: #8b949e; }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <a href="tech.html" class="back-btn">< RETURN_TO_LAB</a>
+        <h2>Library</h2>
+        <a href="#arrays" class="nav-link">> Arrays & Lists</a>
+        <a href="#linked-lists" class="nav-link">> Linked Lists</a>
+        <a href="#stacks" class="nav-link">> Stacks & Queues</a>
+        <a href="#trees" class="nav-link">> Trees & Graphs</a>
+    </nav>
+
+    <main class="main-content">
+        <header class="header-section">
+            <h1>Data Structures</h1>
+            <p>System memory organization and algorithmic efficiency.</p>
+        </header>
+
+        <section id="arrays" class="section-card">
+            <h2 class="card-title">01. Arrays</h2>
+            <p>A collection of elements identified by index or key, stored in contiguous memory locations.</p>
+            
+            <div class="diagram-box">
+                
+            </div>
+
+            <div class="code-container">
+                <div class="code-header"><span>python_example.py</span></div>
+                <pre>
+<span class="comment"># Initializing a basic array (list)</span>
+data = [10, 20, 30, 40]
+<span class="keyword">print</span>(data[0]) <span class="comment"># Accessing first element</span>
+                </pre>
+            </div>
+        </section>
+
+        <section id="stacks" class="section-card">
+            <h2 class="card-title">02. Stacks (LIFO)</h2>
+            <p>Last-In, First-Out structure. Imagine a stack of plates; you can only take the top one off.</p>
+            
+            <div class="diagram-box">
+                
+            </div>
+
+            <div class="code-container">
+                <div class="code-header"><span>cpp_example.cpp</span></div>
+                <pre>
+<span class="keyword">#include</span> &lt;stack&gt;
+std::stack&lt;<span class="keyword">int</span>&gt; s;
+s.<span class="function">push</span>(10); <span class="comment">// Adding to stack</span>
+s.<span class="function">pop</span>();    <span class="comment">// Removing from stack</span>
+                </pre>
+            </div>
+        </section>
+
+        <section id="linked-lists" class="section-card">
+            <h2 class="card-title">03. Linked Lists</h2>
+            <p>Linear collection of data elements called nodes, where each node points to the next.</p>
+            
+            <div class="diagram-box">
+                
+            </div>
+        </section>
+
+    </main>
+
+    <script>
+        // Optional: Smooth scrolling for nav links
+        document.querySelectorAll('.nav-link').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                document.querySelector(this.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>

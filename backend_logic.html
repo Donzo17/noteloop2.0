@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Logic | Excellence OS</title>
+    <style>
+        :root {
+            --neon-green: #39ff14;
+            --neon-orange: #ff9e00;
+            --deep-space: #05060a;
+            --glass: rgba(255, 255, 255, 0.05);
+            --border: rgba(255, 255, 255, 0.1);
+            --code-bg: #0d1117;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            background-color: var(--deep-space);
+            color: #ffffff;
+            font-family: 'Courier New', Courier, monospace;
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 280px;
+            border-right: 1px solid var(--border);
+            padding: 40px 20px;
+            background: #000;
+            position: fixed;
+            height: 100vh;
+        }
+
+        .back-btn {
+            color: var(--neon-green);
+            text-decoration: none;
+            font-size: 0.8rem;
+            display: block;
+            margin-bottom: 40px;
+            border: 1px solid var(--neon-green);
+            padding: 10px;
+            text-align: center;
+            transition: 0.3s;
+        }
+
+        .back-btn:hover { background: rgba(57, 255, 20, 0.1); }
+
+        .nav-link {
+            display: block;
+            color: #888;
+            text-decoration: none;
+            padding: 12px 0;
+            font-size: 0.9rem;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover { color: var(--neon-orange); }
+
+        /* MAIN CONTENT */
+        .main-content {
+            margin-left: 280px;
+            padding: 60px 5%;
+            width: calc(100% - 280px);
+        }
+
+        h1 { font-size: 2.5rem; color: var(--neon-orange); margin-bottom: 10px; }
+        .status-bar { color: #555; font-size: 0.8rem; margin-bottom: 40px; }
+
+        .logic-card {
+            background: var(--glass);
+            border: 1px solid var(--border);
+            padding: 35px;
+            margin-bottom: 50px;
+            border-radius: 4px;
+        }
+
+        h2 { color: var(--neon-green); margin-bottom: 20px; }
+        p { margin-bottom: 20px; color: #ccc; line-height: 1.7; }
+
+        .diagram-container {
+            background: #000;
+            padding: 20px;
+            border: 1px solid var(--border);
+            margin: 20px 0;
+            text-align: center;
+        }
+
+        pre {
+            background: var(--code-bg);
+            padding: 20px;
+            border-radius: 4px;
+            color: #d1d5db;
+            font-size: 0.85rem;
+            overflow-x: auto;
+            border: 1px solid var(--border);
+        }
+
+        .tag-row { margin-bottom: 15px; }
+        .tag { font-size: 0.6rem; color: var(--neon-orange); border: 1px solid var(--neon-orange); padding: 2px 6px; margin-right: 5px; }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <a href="tech.html" class="back-btn">< RETURN_TO_LAB</a>
+        <a href="#request-response" class="nav-link">> Client-Server Cycle</a>
+        <a href="#databases" class="nav-link">> Database Architecture</a>
+        <a href="#api" class="nav-link">> RESTful APIs</a>
+        <a href="#authentication" class="nav-link">> Auth Systems</a>
+    </nav>
+
+    <main class="main-content">
+        <header>
+            <h1>Backend System Logic</h1>
+            <div class="status-bar">/usr/bin/server_core --env production</div>
+        </header>
+
+        <section id="request-response" class="logic-card">
+            <div class="tag-row"><span class="tag">NETWORKING</span><span class="tag">HTTP</span></div>
+            <h2>01. The Request-Response Cycle</h2>
+            <p>The fundamental communication pattern of the web. The client sends an HTTP request, and the backend processes logic to return a status code and data (usually JSON).</p>
+            
+            
+
+            <pre>
+# Simple Flask (Python) Route
+@app.route('/api/data', methods=['GET'])
+def get_data():
+    return {"status": 200, "message": "Connection Secure"}
+            </pre>
+        </section>
+
+        <section id="databases" class="section-card">
+             <div class="logic-card">
+                <h2>02. Database Architecture</h2>
+                <p>Choosing between SQL (Relational) for structured data and ACID compliance, or NoSQL (Document-based) for scalability and flexibility.</p>
+                
+                
+
+                <pre>
+-- SQL Query Example
+SELECT users.name, orders.total 
+FROM users 
+JOIN orders ON users.id = orders.user_id;
+                </pre>
+             </div>
+        </section>
+
+        <section id="api" class="logic-card">
+            <h2>03. RESTful API Design</h2>
+            <p>Representational State Transfer (REST) uses standard HTTP methods to perform CRUD operations (Create, Read, Update, Delete).</p>
+            
+            
+
+            <pre>
+// C++ Backend (using Crow/Drogon)
+CROW_ROUTE(app, "/post/&lt;int&gt;")
+([](int id){
+    return crow::response(200, "Processing ID " + to_string(id));
+});
+            </pre>
+        </section>
+
+        <section id="authentication" class="logic-card">
+            <h2>04. Authentication & JWT</h2>
+            <p>Managing user sessions securely via JSON Web Tokens (JWT). The server issues a token that the client must provide in the header for every subsequent request.</p>
+            
+            
+        </section>
+    </main>
+
+    <script>
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', (e) => {
+                e.preventDefault();
+                document.querySelector(link.getAttribute('href')).scrollIntoView({
+                    behavior: 'smooth'
+                });
+            });
+        });
+    </script>
+</body>
+</html>
